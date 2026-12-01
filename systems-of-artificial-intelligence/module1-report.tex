@@ -1,0 +1,581 @@
+% !TeX program = xelatex
+\documentclass[a4paper,12pt]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{CMU Serif}}
+\IfFontExistsTF{Consolas}
+    {\setmonofont{Consolas}}
+    {\setmonofont{CMU Typewriter Text}}
+
+\usepackage[left=30mm,right=17mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx}
+\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    pdftitle={Базы знаний и онтологии. Отчёт по модулю 1},
+    pdfauthor={Евграфов Артём Андреевич},
+}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\fvset{fontsize=\small}
+\XeTeXgenerateactualtext=1
+
+\newcommand{\unnumberedsection}[1]{%
+    \section*{#1}%
+    \phantomsection
+    \addcontentsline{toc}{section}{#1}%
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\small Министерство науки и высшего образования Российской Федерации\par}
+    \vspace{5mm}
+    {\large\bfseries Университет ИТМО\par}
+
+    \vfill
+    {\Large\bfseries Отчёт по модулю 1\par}
+    \vspace{4mm}
+    {\large Дисциплина «Системы искусственного интеллекта»\par}
+    \vspace{8mm}
+    {\Large\bfseries Базы знаний и онтологии\par}
+    \vspace{4mm}
+    {\large База знаний и система подбора персонажей Warhammer 40K\par}
+    \vspace{3mm}
+    Лабораторные работы №\,1 и №\,2\par
+
+    \vfill
+    \begin{flushright}
+        \begin{tabular}{@{}l@{}}
+            Выполнил Евграфов Артём Андреевич \\
+            Группа P3309 \\[6mm]
+            Преподаватель практики \\
+            Носкова Екатерина Евгеньевна
+        \end{tabular}
+    \end{flushright}
+
+    \vfill
+    Санкт-Петербург\par
+    2026
+\end{titlepage}
+
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+
+\unnumberedsection{Аннотация}
+
+В работе разработана система подбора персонажей Warhammer 40K по предпочтениям пользователя. Знания о шести персонажах и шести фракциях представлены в виде фактов и правил на Prolog. Та же предметная область формализована в OWL с помощью классов, свойств, ограничений и правил SWRL. Система поддержки принятия решений получает сторону, роль, минимальный рейтинг и необязательного союзника, после чего строит запрос к базе Prolog. Найденные варианты упорядочиваются по рейтингу и сопровождаются пояснениями. При проверке совпали результаты запросов Prolog и OWL для выбранных задач, а диалог выдал ожидаемые рекомендации и обработал ошибки ввода.
+
+\unnumberedsection{Введение}
+
+Цель модуля — исследовать, как один набор знаний можно использовать для логического вывода, моделирования онтологии и принятия решений. Прикладная задача состоит в выборе персонажа, который соответствует требованиям пользователя. Условия включают как явно заданные признаки, например рейтинг, так и выводимые признаки, например принадлежность к Хаосу по фракции.
+
+Явное представление знаний позволяет повторно использовать правила и проверять, почему получен конкретный ответ. Prolog удобен для выполнения запросов и перечисления решений. OWL формализует понятия и ограничения и даёт возможность проверять согласованность модели. В Protégé онтологию можно изучать в редакторе и просматривать связи через OntoGraf.
+
+\subsection*{Требования к модулю}
+
+Состав работ и требования к результатам взяты из задания курса
+\cite{course}.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.42\hsize\linewidth=\hsize\raggedright\arraybackslash}X >{\hsize=1.58\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+    \textbf{Часть} & \textbf{Критерии проверки} \\
+\midrule
+    ЛР1, часть 1 & 25 одноаргументных и 15 двухаргументных фактов, 7 правил. Запросы к фактам и правилам, включая И, ИЛИ и НЕ. \\
+    ЛР1, часть 2 & Иерархия OWL, индивиды, свойства и ограничения. Проверка согласованности и шесть компетентностных запросов. \\
+    ЛР2 & Консольный диалог, построение запроса, ранжирование, пояснение результатов и обработка ошибок. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+\clearpage
+\section{Теоретические основы}
+
+\subsection{Декларативное программирование, предикаты и арность}
+
+Prolog --- декларативный язык. В \emph{базе знаний} задаются факты и
+правила предметной области. Запрос задаёт \emph{цель}, которую
+интерпретатор пытается доказать. Запрос к факту проверяет известное
+утверждение, а запрос к правилу может дать производное знание.
+Такой способ программирования описан в разделах «Prolog как
+декларативный язык» и «Понятие предиката» \cite[с.~6--9]{itmo}.
+
+Предикат выражает свойство объекта или отношение между объектами.
+\emph{Арность} --- число его аргументов. В записи \texttt{psyker/1}
+указаны имя предиката и его арность. Факт с одним аргументом
+называют унарным, с двумя --- бинарным. В нашей базе аргументы фактов
+являются константами, а в запросах и правилах могут быть переменными.
+Например, \texttt{ahriman} --- атом, \texttt{8} --- число, а
+\texttt{C} --- переменная. Атомы, числа, переменные и составные
+выражения в Prolog относятся к термам.
+
+\begin{Verbatim}
+psyker(ahriman).
+belongs_to(ahriman, thousand_sons).
+threat_rating(ahriman, 8).
+\end{Verbatim}
+
+Первый факт относится к унарному предикату \texttt{psyker/1} и утверждает,
+что Ариман --- псайкер. Во втором факте предикат \texttt{belongs\_to/2}
+выражает бинарное отношение между персонажем и фракцией. Предикат
+\texttt{threat\_rating/2} также имеет арность 2. Его второй аргумент
+задаёт численное значение рейтинга.
+
+Ариман и Мефистон описаны двумя фактами одного предиката
+\texttt{psyker/1}. Запрос \verb|?- psyker(C).| перечисляет значения
+\texttt{C}, с которыми цель доказуема. В ЛР1 число унарных фактов равно
+\(6 + 6 + 3 + 4 + 2 + 2 + 2 = 25\), а число бинарных равно \(6 + 6 + 3 = 15\).
+
+\subsection{Заголовок и тело правила. Резолюция цели}
+
+Слева от знака \verb|:-| записан заголовок правила, справа --- тело.
+Арность определяемого предиката читается по заголовку. Так,
+\texttt{chaos\_character/1} имеет арность 1, а в теле правила участвует
+бинарный предикат \texttt{belongs\_to/2}. При \emph{резолюции цели}
+интерпретатор сопоставляет её с фактом или заголовком правила.
+\emph{Унификация} находит значения переменных, при которых сопоставляемые
+термы совпадают. Подцели тела правила выполняются слева направо.
+При неудаче интерпретатор делает \emph{откат} к ближайшему месту,
+где есть ещё один вариант решения \cite[с.~10--14]{itmo}.
+
+Для запроса \verb|?- chaos_character(ahriman).| унификация связывает
+\texttt{C} с \texttt{ahriman}. После проверки, что Ариман является
+персонажем, подцель принадлежности к фракции связывает \texttt{F}
+с \texttt{thousand\_sons}. Подцель \texttt{chaos\_faction(F)} подтверждает,
+что эта фракция относится к Хаосу.
+
+В запросе \verb|?- chaos_character(C), psyker(C).| первая цель может
+связать \texttt{C} с \texttt{abaddon}. Подцель \texttt{psyker(abaddon)}
+завершается неудачей. После отката первая цель даёт \texttt{ahriman}.
+Для него обе цели успешны, поэтому интерпретатор возвращает
+\verb|C = ahriman|.
+
+Запятая задаёт \emph{конъюнкцию}: пересечение множеств решений.
+Точка с запятой задаёт \emph{дизъюнкцию}: объединение множеств решений.
+Для отрицания используется \verb|\+|. Оно успешно, когда цель под ним
+завершается неудачей. В запросах ЛР1 отрицание роли проверяется после
+того, как \texttt{C} связан с конкретным персонажем.
+
+\subsection{Семантическая сеть, онтология и триплеты}
+
+В \emph{семантической сети} вершины обозначают понятия или экземпляры,
+а дуги --- отношения между ними. Бинарное отношение можно записать
+триплетом «субъект, предикат, объект». Факт о фракции Аримана задаёт
+субъект \texttt{ahriman}, предикат \texttt{belongsTo} и объект
+\texttt{thousand\_sons}. Триплет имеет три позиции, а у самого
+отношения два аргумента \cite[с.~26--29]{itmo}.
+
+Онтология формально задаёт общие понятия предметной области и правила
+их связей. Отношение \emph{ISA} из пособия связывает экземпляр с
+классом, а \emph{AKO} --- подкласс с более общим классом.
+В OWL им соответствуют \texttt{rdf:type} и \texttt{rdfs:subClassOf}.
+По принадлежности экземпляра подклассу выводится его принадлежность
+к надклассу \cite[с.~30, 33--34]{itmo}. В нашем примере этот вывод
+даёт тип \texttt{Character} для экземпляра \texttt{ahriman}.
+
+\[
+  \underbrace{\texttt{ahriman}\xrightarrow{\mathrm{ISA}}\texttt{Psyker}
+              \xrightarrow{\mathrm{AKO}}\texttt{Character}}_{\text{исходные утверждения}}
+  \quad\Longrightarrow\quad
+  \underbrace{\texttt{ahriman}\xrightarrow{\mathrm{ISA}}\texttt{Character}}_{\text{логическое следствие}}.
+\]
+
+Онтология OWL задаёт классы, экземпляры, свойства и аксиомы.
+Семантическая сеть передаёт структуру связей в виде графа.
+OntoGraf --- вкладка Protégé, в которой можно просматривать фрагмент
+графа нашей онтологии.
+
+
+\section{База знаний в Prolog}
+
+Предметная область ограничена шестью персонажами и шестью фракциями. Фракции разделены на Империум, Хаос и ксеносов. Для каждого персонажа хранится одна принадлежность к фракции и один целочисленный учебный рейтинг от 0 до 10. Признаки псайкера и военачальника совместимы.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.50\hsize\linewidth=\hsize\raggedright\arraybackslash}X >{\hsize=1.50\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+    \textbf{Группа фактов} & \textbf{Имя/арность предиката и число фактов} \\
+\midrule
+    Типы объектов & character/1 — 6, faction/1 — 6. \\
+    Роли и категории & psyker/1 — 3, commander/1 — 4. imperial\_faction/1, chaos\_faction/1 и xenos\_faction/1 — по 2. \\
+    Связи и значения & belongs\_to/2 — 6, threat\_rating/2 — 6, hostile\_faction/2 — 3. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+В файле \path{lab1/knowledge_base.pl} сгруппированы унарные и бинарные
+факты, а затем приведены семь правил вывода. Комментарии описывают
+назначение предикатов и их аргументы. Для воспроизведения примеров
+запросов используется файл \path{lab1/queries.pl}.
+
+\subsection{Правила вывода}
+
+Три правила используют конъюнкцию подцелей для вывода стороны персонажа
+по его фракции. В теле правила \texttt{dangerous/1} проверяется порог
+рейтинга и дизъюнкция ролей. Предикат \texttt{non\_psyker/1} использует
+отрицание как неудачу для известного персонажа. Бинарный предикат
+\texttt{enemies/2} учитывает оба направления заданного конфликта фракций.
+Бинарный предикат \texttt{allies/2} описывает союз двух разных персонажей
+Империума или двух разных персонажей Хаоса.
+
+\begin{Verbatim}
+character(ahriman).
+belongs_to(ahriman, thousand_sons).
+chaos_faction(thousand_sons).
+
+chaos_character(C) :-
+    character(C), belongs_to(C, F), chaos_faction(F).
+
+dangerous(C) :-
+    character(C), threat_rating(C, R), R >= 8,
+    (psyker(C); commander(C)).
+\end{Verbatim}
+
+База строится на допущении, что для этих шести персонажей перечислены все
+факты о псайкерах. Это позволяет применять отрицание как неудачу для
+классификации непсайкеров в рамках учебной модели.
+
+\subsection{Запросы и фактические ответы}
+
+Ответы получены в SWI-Prolog 9.2.9 и приведены в формате интерактивной консоли. Списки упорядочены предикатом setof/3. Он удаляет повторы, возникающие, если один персонаж подходит по нескольким ветвям условия.
+
+\begin{Verbatim}
+?- character(ahriman).
+true.
+
+?- character(unknown_character).
+false.
+
+?- setof(C, psyker(C), L).
+L = [ahriman, eldrad_ulthran, mephiston].
+
+?- setof(C, (psyker(C), commander(C)), L).
+L = [ahriman].
+
+?- setof(C, (psyker(C); commander(C)), L).
+L = [abaddon, ahriman, eldrad_ulthran, imotekh, mephiston,
+     roboute_guilliman].
+
+?- setof(C, (character(C), \+ psyker(C)), L).
+L = [abaddon, imotekh, roboute_guilliman].
+
+?- setof(C, imperial_character(C), L).
+L = [mephiston, roboute_guilliman].
+
+?- setof(C, dangerous(C), L).
+L = [abaddon, ahriman, eldrad_ulthran, imotekh,
+     roboute_guilliman].
+
+?- setof(C, enemies(abaddon, C), L).
+L = [roboute_guilliman].
+
+?- setof(C, allies(ahriman, C), L).
+L = [abaddon].
+\end{Verbatim}
+
+Пересечение псайкеров и военачальников содержит одного персонажа. Объединение содержит шестерых, поскольку каждый обладает хотя бы одной из ролей. Запросы о союзниках и врагах используют правила, которые связывают принадлежность к фракциям с отношениями между ними.
+
+\begin{Verbatim}
+swipl -q -s lab1/queries.pl -g main -t halt
+\end{Verbatim}
+
+\section{Онтология в Protégé}
+
+Файл lab1/ontology.owl хранит модель в формате RDF/XML. Общему классу Entity подчинены Character и Faction. У Character есть подклассы ролей, сторон и производных категорий. У Faction выделены ImperialFaction, ChaosFaction и XenosFaction. В онтологии 12 поименованных индивидов.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.94\hsize\linewidth=\hsize\raggedright\arraybackslash}X >{\hsize=0.85\hsize\linewidth=\hsize\raggedright\arraybackslash}X >{\hsize=1.21\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+    \textbf{Prolog} & \textbf{OWL} & \textbf{Соответствие} \\
+\midrule
+    character(ahriman) & ahriman rdf:type Character & Индивид отнесён к классу. \\
+    chaos\_faction(thousand\_sons) & thousand\_sons rdf:type ChaosFaction & Категория фракции задана подклассом Faction. \\
+    belongs\_to(C, F) & belongsTo & Объектное свойство Character → Faction. Обратное свойство hasMember. \\
+    threat\_rating(C, R) & threatRating & Свойство данных Character → целое от 0 до 10. \\
+    psyker/1, commander/1 & Psyker, Commander & Роли представлены совместимыми классами. \\
+    chaos\_character/1 & ChaosCharacter & Эквивалентность классу Character с принадлежностью к ChaosFaction. \\
+    hostile\_faction/2 & hostileFaction & Симметричная связь двух различных фракций. \\
+    enemies/2, allies/2 & enemyOf, allyOf & Связи между персонажами выводятся правилами SWRL. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Аксиомы и ограничения}
+
+Классы Character и Faction несовместимы. Три категории фракций попарно несовместимы. Для Character заданы ограничения «ровно 1» на belongsTo и threatRating. Оба свойства функциональны. Свойства hostileFaction, enemyOf и allyOf симметричны и иррефлексивны. Все 12 индивидов объявлены различными.
+
+Ограничение кардинальности задаёт допустимое число значений свойства.
+В модели открытого мира отсутствие явно указанного значения может
+быть совместимо с аксиомой его существования. Поэтому проверка
+согласованности и проверка полноты данных решают разные задачи.
+
+\subsection{Логический вывод и запросы}
+
+Класс \texttt{ChaosCharacter} эквивалентен следующему выражению.
+\begin{Verbatim}
+Character and (belongsTo some ChaosFaction)
+\end{Verbatim}
+Класс \texttt{DangerousCharacter} определён через пересечение требований
+к типу и рейтингу. Требование к роли задано объединением классов
+\texttt{Psyker} и \texttt{Commander}. Для трёх известных непсайкеров указана
+принадлежность дополнению класса \texttt{Psyker}, из чего выводится тип
+\texttt{NonPsyker}.
+
+Три правила SWRL описывают вражду по конфликту фракций и союз в каждой из двух сторон. Условие различия индивидов исключает связь персонажа с самим собой. HermiT подтвердил согласованность исходной онтологии, вывел обратную связь hasMember и союз Аримана с Абаддоном.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.86\hsize\linewidth=\hsize\raggedright\arraybackslash}X >{\hsize=1.14\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+    \textbf{DL Query (Manchester Syntax)} & \textbf{Фактические экземпляры после вывода} \\
+\midrule
+    Psyker and Commander & ahriman \\
+    Psyker or Commander & abaddon, ahriman, eldrad\_ulthran, imotekh, mephiston, roboute\_guilliman \\
+    ChaosCharacter & abaddon, ahriman \\
+    NonPsyker & abaddon, imotekh, roboute\_guilliman \\
+    DangerousCharacter & abaddon, ahriman, eldrad\_ulthran, imotekh, roboute\_guilliman \\
+    enemyOf value abaddon & roboute\_guilliman \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Проверка выполнена через HermiT на исходном OWL. Для сложных выражений были построены временные эквивалентные классы и проверены их экземпляры. В Protégé те же выражения можно ввести во вкладке DL Query после запуска HermiT и выбрать вывод Instances.
+
+\subsection{Представление связей}
+
+\begin{Verbatim}
+Субъект         Предикат       Объект
+ahriman         belongsTo      thousand_sons
+ahriman         rdf:type       Psyker
+ahriman         threatRating   "8"^^xsd:integer
+\end{Verbatim}
+
+Эти триплеты задают принадлежность Аримана к фракции, его тип и значение рейтинга. Во вкладке OntoGraf можно показать связанные узлы ahriman и thousand\_sons. В описании индивида отображаются типы и значения свойств.
+
+\section{Система поддержки принятия решений}
+
+ЛР2 реализована в lab2/main.pl, который импортирует lab1/knowledge\_base.pl. Пользователь вводит строку фиксированного формата «Сторона: Хаос; роль: псайкер». Программа задаёт два вопроса о минимальном рейтинге и нужном союзнике. Enter задаёт порог 0 или оставляет союзника необязательным.
+
+Программа разбирает строку, приводит регистр и пробелы к единому виду и
+преобразует значения по словарю. Например, «Хаос» становится атомом
+\texttt{chaos}, а «командир» --- атомом \texttt{commander}. Список сторон,
+роль, порог рейтинга и союзник сохраняются в словаре \texttt{request}.
+Из этих значений программа составляет цель для базы знаний.
+
+\subsection{Псевдокод}
+
+\begin{Verbatim}
+Разобрать строку и проверить сторону и роль
+Уточнить рейтинг и союзника
+ПОКА ответ на текущий вопрос ошибочен
+    Объяснить ошибку и повторить вопрос
+Построить цель из четырёх ограничений
+Выполнить цель для каждого персонажа базы
+Удалить повторы из найденных решений
+ЕСЛИ найден хотя бы один персонаж
+    Отсортировать по убыванию рейтинга, затем по имени
+    Показать найденных персонажей и выполненные условия
+ИНАЧЕ
+    Сообщить об отсутствии совпадений
+    Показать до трёх отклонённых вариантов и причины
+\end{Verbatim}
+
+\subsection{Построение и выполнение запроса}
+
+Предикат \texttt{build\_query/3} формирует конъюнкцию подцелей. Первая
+подцель \texttt{character(C)} связывает переменную персонажа, следующие
+проверяют сторону, роль, рейтинг и союзника. Несколько допустимых сторон
+образуют дизъюнкцию. Для выбора «не псайкер» проверяется отрицание уже
+связанной цели \texttt{psyker(C)}. Выбор без ограничения даёт цель
+\texttt{true}.
+
+Предикат \texttt{recommend/2} выполняет построенную цель через
+\texttt{call/1}. При помощи \texttt{findall/3} программа собирает все
+значения \texttt{C}, для которых цель доказуема. Предикат \texttt{sort/2}
+удаляет повторные значения, а \texttt{keysort/2} упорядочивает варианты
+по убыванию рейтинга и затем по имени. Объяснение перечисляет условия,
+которые выполнил персонаж.
+
+\begin{Verbatim}
+swipl -q -s lab2/main.pl -- --show-query
+\end{Verbatim}
+
+\subsection{Сценарии рекомендаций}
+
+Ниже приведены фрагменты трассировки запуска с флагом --demo. A обозначает персонажа, B — рейтинг. Во всех целях сначала выполняется character(A). Перечисленные условия записаны в том порядке, в котором их проверяет программа.
+
+\subsection{Сценарий 1. Хаос, псайкер, рейтинг от 8}
+
+\begin{Verbatim}
+chaos_character(A), psyker(A), threat_rating(A,B), B>=8, true.
+\end{Verbatim}
+
+Результат — Ариман (8). Правило выводит его принадлежность к Хаосу через Тысячу Сынов. Признак псайкера задан фактом, рейтинг равен порогу.
+
+\subsection{Сценарий 2. Ксеносы, не псайкер, рейтинг от 8}
+
+\begin{Verbatim}
+xenos_character(A), \+psyker(A), threat_rating(A,B), B>=8, true.
+\end{Verbatim}
+
+Результат — Имотех (8). Он связан с некронами и проходит отрицание. Эльдрад (9) исключается, поскольку является псайкером.
+
+\subsection{Сценарий 3. Империум, любая роль и рейтинг}
+
+\begin{Verbatim}
+imperial_character(A), true, threat_rating(A,B), B>=0, true.
+\end{Verbatim}
+
+Результат — Жиллиман (10), затем Мефистон (7). Оба принадлежат Империуму. Их порядок определяется рейтингом.
+
+\subsection{Сценарий 4. Военачальник Хаоса от 8, союзник Ариман}
+
+\begin{Verbatim}
+chaos_character(A), commander(A), threat_rating(A,B),
+B>=8, allies(ahriman,A).
+\end{Verbatim}
+
+Результат — Абаддон (9). Он подходит по стороне и роли. Правило союзничества подтверждает пару с Ариманом и исключает самосоюз.
+
+\subsection{Сценарий 5. Хаос или ксеносы, не псайкер, рейтинг от 9}
+
+\begin{Verbatim}
+(chaos_character(A);xenos_character(A)), \+psyker(A),
+threat_rating(A,B), B>=9, true.
+\end{Verbatim}
+
+Результат — Абаддон (9). Имотех проходит фильтры стороны и роли, но имеет рейтинг 8. Эльдрад имеет рейтинг 9, но является псайкером.
+
+\subsection{Сценарий 6. Псайкер Империума от 8}
+
+\begin{Verbatim}
+imperial_character(A), psyker(A), threat_rating(A,B), B>=8, true.
+\end{Verbatim}
+
+Точных совпадений нет. Среди отклонённых вариантов первым указан Мефистон с пояснением «учебный рейтинг 7 меньше порога 8».
+
+\section{Тестирование и отладка}
+
+\subsection{База знаний и онтология}
+
+SWI-Prolog 9.2.9 выполнил 29 тестов PlUnit. Проверялись объём базы, состав выборок, граница рейтинга, симметрия отношений, отсутствие связей с самим собой и поведение запросов для неизвестных объектов.
+
+\begin{Verbatim}
+swipl -q -s lab1/tests.pl -g run_tests -t halt
+\end{Verbatim}
+
+HermiT подтвердил согласованность оригинальной онтологии и результаты шести запросов. Дополнительно проверялись изменённые копии онтологии в памяти.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.98\hsize\linewidth=\hsize\raggedright\arraybackslash}X >{\hsize=1.02\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+    \textbf{Изменение в тестовой копии} & \textbf{Результат HermiT} \\
+\midrule
+    Рейтинг Аримана заменён на −1 или 11 & Несогласованность в обоих тестах. \\
+    Ариман отнесён также к классу Faction & Несогласованность из-за несовместимости классов. \\
+    Абаддон отнесён к Psyker & Несогласованность с заданным дополнением Psyker. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Диалог системы рекомендаций}
+
+Во всех шести встроенных сценариях использованы те же предикаты разбора
+ввода и построения цели, что и в интерактивном режиме. Дополнительно
+проверена реакция на ошибочный ввод с последующим корректным ответом.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.86\hsize\linewidth=\hsize\raggedright\arraybackslash}X >{\hsize=1.14\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+    \textbf{Проверка} & \textbf{Фактическое поведение} \\
+\midrule
+    Неизвестная сторона «орден» & Сообщение об ошибке и повтор ввода стороны и роли. \\
+    Роль «псайкер и не псайкер» & Сообщение о противоречии и повтор ввода предпочтений. \\
+    Рейтинг 11 & Повтор вопроса о рейтинге с подсказкой диапазона 0–10. \\
+    Конец ввода после рейтинга & Диалог завершён без рекомендации. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+После исправления первых трёх ошибок система выдала Аримана для запроса «Хаос, псайкер, рейтинг от 8». При корректном вводе без совпадений сохраняются все ограничения. Отклонённые варианты служат объяснением причин пустой выдачи.
+
+\begin{Verbatim}
+swipl -q -s lab2/main.pl -- --demo
+\end{Verbatim}
+
+\section{Оценка и интерпретация}
+
+Обе модели дали одинаковые ответы на выбранных пересечениях, объединениях и запросах к производным категориям. Например, Prolog вычислил принадлежность Аримана к Хаосу по цепочке персонаж → фракция → категория, а HermiT вывел тот же факт через определение ChaosCharacter.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.57\hsize\linewidth=\hsize\raggedright\arraybackslash}X >{\hsize=1.21\hsize\linewidth=\hsize\raggedright\arraybackslash}X >{\hsize=1.22\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+    \textbf{Аспект} & \textbf{Prolog} & \textbf{OWL и Protégé} \\
+\midrule
+    Запросы и расчёты & Удобно строить цели из условий, сравнивать числа и ранжировать ответы. & Удобно проверять экземпляры выражений классов и ограничения модели. \\
+    Отрицание & Проверка неудачи доказательства в текущей базе. & Вывод на основании отрицательных утверждений и аксиом при открытом мире. \\
+    Расширение знаний & Добавление фактов расширяет выборку. Полноту списка ролей нужно контролировать. & Иерархия и свойства поддерживают расширение модели. Reasoner проверяет совместимость новых утверждений. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Эксперименты подтверждают функциональную корректность на шести персонажах. Рейтинг и союзы заданы для учебной модели. Масштабируемость и качество рекомендаций на большом наборе данных не оценивались. Для развития системы можно расширить каталог и условия подбора, хранить происхождение фактов и добавить проверку полноты данных.
+
+\unnumberedsection{Заключение}
+
+В первом модуле построены рабочая база знаний, её онтологическое представление и система поддержки принятия решений. На примерах показано, как из одних знаний выводятся роли, стороны и отношения, а предпочтения пользователя превращаются в проверяемый запрос.
+
+Prolog обеспечил повторное использование знаний в диалоге и понятное ранжирование результатов. Онтология формализовала структуру предметной области и позволила проверить её согласованность. Подход подходит для учебных каталогов с явными критериями выбора, где можно объяснить рекомендацию через факты и правила.
+
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Список литературы}
+\begin{thebibliography}{9}
+
+\bibitem{itmo}
+Бессмертный И.\,А., Авдюшина А.\,Е., Кугаевских А.\,В., Королева Ю.\,А.,
+Рущенко Н.\,Г. Системы искусственного интеллекта. СПб. Университет ИТМО,
+2024. Теория предикатов и семантических сетей, модуль 1 и приложение 2.
+\url{https://books.ifmo.ru/file/pdf/3308.pdf}.
+
+\bibitem{course}
+Задание курса «Системы искусственного интеллекта». Модуль~1
+«Базы знаний и онтологии» и шаблон отчёта.
+\href{https://docs.google.com/document/d/13aIlvu8iytST5iaqE0N26wbImoH0VtamVNZ4SyRf02o/edit}{Документ с заданием курса}.
+
+\end{thebibliography}
+
+\end{document}

@@ -22,9 +22,9 @@ def run(command, log_name):
 
 def main():
     BUILD.mkdir(exist_ok=True)
-    latex = shutil.which("pdflatex")
+    latex = shutil.which("xelatex")
     if latex is None:
-        raise SystemExit("Install MiKTeX or TeX Live and add pdflatex to PATH.")
+        raise SystemExit("Install MiKTeX or TeX Live and add xelatex to PATH.")
     run([sys.executable, "-B", "-X", "utf8", "analyze.py"], "analysis.log")
     print("Calculations, figures and independent checks: OK")
     for stage in (1, 2):

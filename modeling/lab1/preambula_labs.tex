@@ -1,0 +1,35 @@
+% Layout adapted from ITMOlabs/others/preambula_labs.tex.
+% The title and structure follow opd/sem2/lab6/opd6.tex.
+\documentclass[12pt,final,oneside]{article}
+\usepackage{cmap}
+\usepackage[a4paper,left=3cm,right=1.5cm,top=2cm,bottom=2cm,
+            headsep=0.7cm,footskip=1cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,float,longtable,array}
+\usepackage{xcolor,listings}
+\usepackage{titlesec}
+\usepackage[unicode,breaklinks]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,
+            pdftitle={Моделирование. Лабораторная работа 1. Вариант 11},
+            pdfauthor={},pdfsubject={Статистический анализ результатов измерений}}
+\linespread{1.08}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}.}
+\titleformat{\section}{\Large\bfseries}{\thesection}{12pt}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{10pt}{}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,
+        numbers=left,numberstyle=\tiny,numbersep=7pt,
+        breaklines=true,showstringspaces=false,tabsize=4,
+        frame=single,keywordstyle=\color{blue!60!black},
+        commentstyle=\color{black!55},stringstyle=\color{green!35!black}}
+\newcommand{\reportfigure}[3]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=#2\linewidth]{results/#1.pdf}
+  \caption{#3}\end{figure}}
+\input{results/numbers.tex}

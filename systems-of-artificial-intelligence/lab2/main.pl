@@ -13,11 +13,9 @@
 :- use_module(library(readutil)).
 :- initialization(main, main).
 
-% Точка входа. Для работы нужны только SWI-Prolog и соседняя папка lab1.
 main :-
-    set_stream(user_input, encoding(utf8)),
-    set_stream(user_output, encoding(utf8)),
-    set_stream(user_error, encoding(utf8)),
+    maplist(configure_encoding, [user_input, user_output, user_error]),
+    prompt(_, ''),
     current_prolog_flag(argv, Args),
     ( Args == [] -> run_dialog(user_input, user_output)
     ; Args == ['--show-query'] -> run_dialog(user_input, user_output, [show_query(true)])
@@ -26,7 +24,12 @@ main :-
     ; print_help(user_error), halt(2)
     ).
 
-% === Разбор фиксированного формата и нормализация ===
+configure_encoding(Stream) :-
+    ( stream_property(Stream, encoding(wchar_t))
+    -> true
+    ;  set_stream(Stream, encoding(utf8))
+    ).
+
 normalized(Text, Normal) :-
     must_be(string, Text),
     string_length(Text, Length),
@@ -36,8 +39,6 @@ normalized(Text, Normal) :-
 
 input_error(Message) :- throw(error(input_error(Message), lab2)).
 
-% parse_profile(+String, -Profile): две секции в заданном порядке.
-% Пример: "Сторона: Хаос, ксеносы; роль: не псайкер".
 parse_profile(Text, profile{ sides:Sides, role:Role }) :-
     normalized(Text, Normal),
     ( split_string(Normal, ";", " ", [SidePart, RolePart]),
@@ -91,7 +92,6 @@ role_alias("psyker or commander", psyker_or_commander).
 role_alias("любая", any).
 role_alias("any", any).
 
-% Только десятичные целые 0..10. Enter означает 0.
 parse_rating(Text, Rating) :-
     normalized(Text, Normal),
     ( Normal == "" -> Rating = 0
@@ -103,12 +103,11 @@ parse_rating(Text, Rating) :-
     ).
 decimal_digit(Code) :- between(0'0, 0'9, Code).
 
-% Enter / «нет» отключают ограничение союзника. Иначе нужно известное имя.
 parse_ally(Text, Ally) :-
     normalized(Text, Normal),
     ( memberchk(Normal, ["", "нет", "none"]) -> Ally = none
     ; known_character_alias(Normal, Character) -> Ally = Character
-    ; input_error("Неизвестный персонаж. Введите имя из списка или Enter без ограничения.")
+    ; input_error("Неизвестный персонаж. Проверьте имя или нажмите Enter.")
     ).
 
 known_character_alias("жиллиман", roboute_guilliman).
@@ -117,11 +116,9 @@ known_character_alias(Text, Character) :-
     (atom_string(Character, Text)
     ; character_name(Character, Display), string_lower(Display, Text)).
 
-% === Запрос к импортированной базе знаний ===
 make_request(profile{sides:Sides, role:Role}, Minimum, Ally,
              request{sides:Sides, role:Role, min_rating:Minimum, ally:Ally}).
 
-% Проверка программного API. Диалог дополнительно проверяет текстовый ввод.
 valid_request(Request) :-
     must_be(dict, Request),
     Sides = Request.sides, Role = Request.role,
@@ -254,17 +251,10 @@ run_dialog(Input, Output, Options) :-
           dialog_stopped(Reason), stopped_message(Reason, Output)).
 
 dialog(Input, Output, Options) :-
-    format(Output, 'Warhammer 40K — подбор персонажа~n', []),
-    format(Output, 'Рейтинг и союзы относятся к учебной модели. Для выхода: выход / exit.~n', []),
-    format(Output, 'Формат: Сторона: Хаос; роль: псайкер~n', []),
-    format(Output, 'Стороны: Империум, Хаос, ксеносы, любая. Несколько — через запятую.~n', []),
-    format(Output, 'Роли: псайкер; военачальник; не псайкер; любая;~n', []),
-    format(Output, '      псайкер и военачальник; псайкер или военачальник.~n~n', []),
-    ask(Input, Output, 'Ваши предпочтения: ', parse_profile, Profile),
-    ask(Input, Output, 'Минимальный учебный рейтинг 0..10 [Enter = 0]: ',
+    ask(Input, Output, '', parse_profile, Profile),
+    ask(Input, Output, 'Мин. рейтинг 0–10 [Enter = 0]: ',
         parse_rating, Minimum),
-    format(Output, 'Возможные союзники: Жиллиман, Мефистон, Абаддон, Ариман, Эльдрад Ультран, Имотех.~n', []),
-    ask(Input, Output, 'С кем нужен союз? [Enter = без ограничения]: ',
+    ask(Input, Output, 'Союзник [Enter = пропустить]: ',
         parse_ally, Ally),
     make_request(Profile, Minimum, Ally, Request),
     (memberchk(show_query(true), Options) -> show_query(Output, Request); true),

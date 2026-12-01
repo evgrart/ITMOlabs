@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LRConfig>
+  <Profiles Type="exe">
+    <Profile Name="WinMark Russian" Guid="4947cf3d-4c26-4d34-a1b0-84228d179b36">
+      <Location>ru-RU</Location>
+      <CodePage>1251</CodePage>
+      <LCID>1049</LCID>
+      <TimeZone>Russian Standard Time</TimeZone>
+      <Bias>180</Bias>
+      <RunAsAdmin>false</RunAsAdmin>
+      <HookIME>false</HookIME>
+      <HookLCID>true</HookLCID>
+    </Profile>
+  </Profiles>
+</LRConfig>

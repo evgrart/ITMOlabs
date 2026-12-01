@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import itertools
 import json
+import re
 from pathlib import Path
 
 import matplotlib
@@ -334,6 +335,98 @@ def comparisons(models):
     ax.grid(alpha=.25);ax.legend();fig.tight_layout();savefig(fig,"05_convergence")
 
 
+def report_comparison(models):
+    metrics = [
+        ("throughput", "Производительность, 1/с"), ("loss", "Вероятность потери"),
+        ("wait", "Время ожидания, с"), ("sojourn", "Время пребывания, с"),
+        ("queue", "Средняя длина очереди"), ("number", "Среднее число заявок"),
+    ]
+    fig, axes = plt.subplots(2, 3, figsize=(10, 5.2))
+    for ax, (key, title) in zip(axes.flat, metrics):
+        values = [m["total"][key] for m in models]
+        bars = ax.bar(["Система 1", "Система 2"], values, width=.6,
+                      color=["#eeeeee", "#cccccc"], edgecolor="black", linewidth=.8)
+        bars[1].set_hatch("///")
+        ax.bar_label(bars, labels=[f"{v:.4f}".replace(".", ",") for v in values],
+                     padding=3, fontsize=9)
+        ax.set_ylim(0, max(values) * 1.24)
+        ax.set_title(title, fontsize=11)
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", alpha=.22)
+        ax.yaxis.set_major_formatter(lambda value, _: f"{value:g}".replace(".", ","))
+    fig.tight_layout(pad=1.5)
+    savefig(fig, "07_report_comparison")
+
+
+def winmark_report_models(models):
+    keys = dict(load="Load", busy="Busy", queue="Queue", number="Count",
+                wait="Wait", sojourn="Stay", loss="Loss", throughput="Flow")
+    reports = []
+    for num, model_data in enumerate(models, 1):
+        source = ROOT / "winmark" / f"system{num}" / f"winmark{num}.htm"
+        html = source.read_text(encoding="utf-8")
+        values = {name: float(value) for name, value in re.findall(
+            r"(?:<P>|<br>)([A-Za-z][A-Za-z0-9]*) = [^<]+? = ([-\d.]+)(?=<br>)", html)}
+        probs = {int(i): float(value) for i, value in re.findall(
+            r"(?:<P>|<br>)p(\d+) = ([-\d.]+)(?=<br>)", html)}
+        p = np.array([probs[i] for i in range(len(model_data["p"]))])
+        if np.max(abs(p - model_data["p"])) > 7e-7:
+            raise ValueError(f"Unexpected WinMark probabilities in {source}")
+        devices = [{key: values[f"{name}{i}"] for key, name in keys.items()}
+                   for i in range(1, len(model_data["metrics"]) + 1)]
+        total = {key: values[name] for key, name in keys.items()}
+        for actual, expected in zip([*devices, total], [*model_data["metrics"], model_data["total"]]):
+            if any(abs(value - expected[key]) > 1.5e-5 for key, value in actual.items()):
+                raise ValueError(f"Unexpected WinMark characteristics at lambda=0.4 in {source}")
+        reports.append({**model_data, "p": p, "metrics": devices, "total": total})
+    return reports
+
+
+def export_report_tables(models):
+    metrics = [
+        ("load", "Нагрузка, Эрл", r"\sum_i y_i"),
+        ("busy", "Загрузка", r"\sum_i\rho_i"),
+        ("queue", "Длина очереди", r"\sum_i l_i"),
+        ("number", "Число заявок", r"\sum_i m_i"),
+        ("wait", "Время ожидания, с", r"\sum_i a_iw_i/a"),
+        ("sojourn", "Время пребывания, с", r"\sum_i a_iu_i/a"),
+        ("loss", "Вероятность потери", r"\sum_i r_i\pi_i"),
+        ("throughput", "Производительность, 1/с", r"\sum_i a_i"),
+    ]
+    macros = []
+    for num, m in enumerate(models, 1):
+        half = len(m["states"]) // 2
+        rows = [r"\begin{tabular}{rcr@{\qquad}rcr}\hline",
+                r"№ & Код & Вероятность & № & Код & Вероятность \\ \hline"]
+        for i in range(half):
+            cells = []
+            for idx in (i, i + half):
+                cells.extend([str(idx), f"${code(num, m['states'][idx])}$",
+                              fmt(m["p"][idx])])
+            rows.append(" & ".join(cells) + r" \\")
+        rows.append(r"\hline\end{tabular}")
+        (OUT / f"report_probabilities{num}.tex").write_text("\n".join(rows), encoding="utf-8")
+
+        devices = m["metrics"]
+        header = ["Характеристика", *(f"П{i+1}" for i in range(len(devices))),
+                  "Система", "Итоговая формула"]
+        columns = "l" + "r" * (len(devices) + 1) + "c"
+        rows = [rf"\begin{{tabular}}{{{columns}}}\hline",
+                " & ".join(header) + r" \\ \hline"]
+        for key, title, total_formula in metrics:
+            cells = [title, *(fmt(item[key]) for item in devices),
+                     fmt(m["total"][key]), f"${total_formula}$"]
+            rows.append(" & ".join(cells) + r" \\")
+        rows.append(r"\hline\end{tabular}")
+        (OUT / f"report_metrics{num}.tex").write_text("\n".join(rows), encoding="utf-8")
+
+        suffix = "One" if num == 1 else "Two"
+        for key, name in [("throughput", "Throughput"), ("loss", "Loss"), ("queue", "Queue"),
+                          ("number", "Number"), ("wait", "Wait"), ("sojourn", "Sojourn")]:
+            macros.append(f"\\renewcommand{{\\{name}{suffix}}}{{{fmt(m['total'][key])}}}")
+    (OUT / "winmark_numbers.tex").write_text("\n".join(macros), encoding="utf-8")
+
+
 def structures():
     fig,axes=plt.subplots(2,1,figsize=(10,6.4))
     for num,ax in enumerate(axes,1):
@@ -364,6 +457,9 @@ def main():
     models=[model(1),model(2)]
     assert [len(m["states"]) for m in models]==[16,20]
     graph_one();graph_two(models[1]);structures();comparisons(models);export(models)
+    report_models = winmark_report_models(models)
+    report_comparison(report_models)
+    export_report_tables(report_models)
     print(json.dumps({f"system{i}":m["total"] for i,m in enumerate(models,1)},indent=2))
     print("All balance, moment, product-form and transient checks passed.")
 

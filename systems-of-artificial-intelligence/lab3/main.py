@@ -1,10 +1,3 @@
-# /// script
-# requires-python = ">=3.10,<3.14"
-# dependencies = ["numpy==2.2.6", "pandas==2.2.3", "matplotlib==3.10.3"]
-# ///
-
-"""ЛР3. Линейная регрессия методом наименьших квадратов."""
-
 import argparse
 from math import fsum
 from pathlib import Path
@@ -63,7 +56,6 @@ def preprocess(train, test):
 
     def build_features(frame):
         features = frame[predictors].fillna(medians).copy()
-        # Фиксированные границы. Юг задаётся нулями в обоих индикаторах.
         zone = pd.cut(
             features["latitude"], [-np.inf, 35, 38, np.inf],
             labels=["south", "central", "north"], right=False,
@@ -71,7 +63,6 @@ def preprocess(train, test):
         features["zone_central"] = (zone == "central").astype(float)
         features["zone_north"] = (zone == "north").astype(float)
 
-        # У объектов с нулевым числом домохозяйств отношение не определено.
         denominator = features["households"].where(features["households"] > 0)
         features["rooms_per_household"] = features["total_rooms"] / denominator
         return features

@@ -1,0 +1,167 @@
+@startuml contest-scope
+left to right direction
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam rectangleBorderColor #42576A
+skinparam usecaseBackgroundColor #EEF3F8
+skinparam usecaseBorderColor #42576A
+skinparam actorBorderColor #42576A
+skinparam arrowColor #42576A
+
+actor "Участник" as Member
+actor "Очный\nфиналист" as Finalist
+actor "Оргкомитет" as Org
+actor "Автор задач" as Author
+
+Finalist --|> Member
+
+rectangle "Проведение Forethought Future Cup" {
+  usecase "UC-01\nУчаствовать в\nонлайн-отборе" as Qualify
+  usecase "UC-02\nСформировать список\nфиналистов" as Admit
+  usecase "UC-03\nУчаствовать в\nочном финале" as Final
+  usecase "UC-04\nПодготовить\nкомплект задач" as Prepare
+  usecase "UC-05\nПодвести итоги\nфинала" as Finish
+}
+
+Member -- Qualify
+Finalist -- Final
+Org -- Admit
+Org -- Finish
+Author -- Prepare
+@enduml
+
+@startuml codeforces-scope
+left to right direction
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam rectangleBorderColor #42576A
+skinparam usecaseBackgroundColor #EEF3F8
+skinparam usecaseBorderColor #42576A
+skinparam actorBorderColor #42576A
+skinparam arrowColor #42576A
+
+actor "Участник тура" as Member
+actor "Координатор" as Staff
+actor "Зритель" as Viewer
+
+rectangle "Codeforces: обслуживание туров" {
+  usecase "CF-01\nОткрыть задачи\nактивного тура" as Read
+  usecase "CF-02\nОтправить\nрешение" as Submit
+  usecase "CF-03\nУзнать статус\nи вердикт" as Status
+  usecase "CF-04\nОткрыть таблицу\nрезультатов" as Rank
+  usecase "CF-05\nНастроить тур\nи список допуска" as SetRound
+  usecase "CF-06\nУправлять итоговой\nпроверкой и публикацией" as Publish
+}
+
+Member -- Read
+Member -- Submit
+Member -- Status
+Member -- Rank
+Staff -- SetRound
+Staff -- Publish
+Viewer -- Rank
+@enduml
+
+@startuml components
+top to bottom direction
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam componentStyle uml2
+skinparam componentBackgroundColor #EEF3F8
+skinparam componentBorderColor #42576A
+skinparam packageBorderColor #42576A
+skinparam arrowColor #42576A
+
+component "Браузер" as Browser
+component "Polygon" as Polygon
+
+package "Codeforces" {
+  component "Веб-интерфейс" as Web
+  component "Туры и допуск" as Rounds
+  component "Приём отправок" as Submission
+  component "Проверка решений" as Judge
+  component "Результаты" as Standings
+}
+
+Browser ..> Web : задачи, отправки,\nстатус и таблица
+Rounds ..> Polygon : использует\nкомплект задач
+Web ..> Rounds : задачи
+Web ..> Submission : приём и статус
+Web ..> Standings : чтение таблицы
+Submission ..> Rounds : проверка допуска
+Submission ..> Judge : постановка на проверку
+Judge ..> Standings : учёт вердиктов
+@enduml
+
+@startuml submission-sequence
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam sequenceLifeLineBorderColor #8D9FAE
+skinparam sequenceParticipantBorderColor #42576A
+skinparam sequenceParticipantBackgroundColor #EEF3F8
+skinparam sequenceActorBorderColor #42576A
+skinparam sequenceArrowColor #42576A
+skinparam sequenceBoxBorderColor #42576A
+hide footbox
+
+actor "Финалист" as Member
+participant "Приём\nотправок" as Submit
+participant "Туры\nи допуск" as Rounds
+participant "Проверка\nрешений" as Judge
+participant "Результаты" as Rank
+
+Member -> Submit : отправить код, задачу и язык
+Submit -> Rounds : проверить допуск и время
+Rounds --> Submit : решение о допуске
+alt Участник допущен, приём открыт
+    Submit ->> Judge : передать отправку на проверку
+    Submit --> Member : ID отправки, статус ожидания
+    Judge -> Judge : выполнить проверку по тестам
+    Judge --> Submit : результат проверки
+    Judge -> Rank : учесть вердикт по правилам тура
+    Member -> Submit : открыть статус отправки
+    Submit --> Member : текущий вердикт
+else Нет допуска или приём закрыт
+    Submit --> Member : отказ с причиной
+end
+@enduml
+
+@startuml admission-sequence
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam sequenceLifeLineBorderColor #8D9FAE
+skinparam sequenceParticipantBorderColor #42576A
+skinparam sequenceParticipantBackgroundColor #EEF3F8
+skinparam sequenceActorBorderColor #42576A
+skinparam sequenceArrowColor #42576A
+hide footbox
+
+actor "Оргкомитет" as Org
+participant "Codeforces" as CF
+actor "Кандидат" as Candidate
+
+Org -> CF : открыть итоговую таблицу отбора
+CF --> Org : места и аккаунты участников
+Org -> Org : сопоставить места с критериями отбора
+Org -> Candidate : пригласить на очный финал
+alt Приглашение принято
+    Candidate --> Org : подтвердить участие
+    Org -> CF : настроить допуск аккаунта к финалу
+    CF --> Org : аккаунт в списке допущенных
+    Candidate -> Org : явиться на площадку
+    Org --> Candidate : допуск к очному участию
+else Отказ или нет подтверждения
+    Org -> Org : оставить кандидата вне списка
+end
+@enduml
+

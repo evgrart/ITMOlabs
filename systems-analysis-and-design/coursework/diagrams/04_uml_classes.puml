@@ -1,0 +1,84 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #eff6fc
+  BorderColor #26567b
+}
+hide circle
+title UML · Классы предметной области
+class "Учётная запись" as Account {
+  - id: UUID
+  - login: String
+  - passwordHash: String
+  - roles: Set<Role>
+  + hasRole(role: Role): Boolean
+  + revokeRole(role: Role): void
+}
+class "Сеанс" as Session {
+  - id: UUID
+  - issuedAt: Instant
+  - lastSeenAt: Instant
+  - revokedAt: Instant [0..1]
+  + isValid(now: Instant): Boolean
+  + revoke(now: Instant): void
+}
+class "Заведение" as Venue {
+  - id: UUID
+  - name: String
+  - address: String
+  - coordinates: GeoPoint
+  - status: VenueStatus
+  - ownRating: Decimal [0..1]
+  + isActive(): Boolean
+  + updateOwnRating(value: Decimal): void
+}
+class "Отзыв" as Review {
+  - id: UUID
+  - score: Integer
+  - text: String
+  - submittedAt: Instant
+  - state: ReviewState
+  + approve(): void
+  + reject(): void
+  + isPublished(): Boolean
+}
+class "Решение модерации" as Decision {
+  - id: UUID
+  - outcome: ReviewState
+  - reason: String [0..1]
+  - decidedAt: Instant
+  + hasRequiredReason(): Boolean
+}
+class "Источник оценок" as Source {
+  - id: UUID
+  - name: String
+  - scaleMin: Decimal
+  - scaleMax: Decimal
+  + accepts(score: Decimal): Boolean
+}
+class "Внешняя оценка" as Score {
+  - value: Decimal
+  - ratingCount: Integer [0..1]
+  - updatedAt: Instant
+  - sourceUrl: URL
+  + matchesThreshold(min: Decimal): Boolean
+}
+Account "1" *-- "0..*" Session : открывает
+Account "1" -- "0..*" Review : составляет
+Venue "1" -- "0..*" Review : получает
+Review "1" -- "0..1" Decision : завершён решением
+Account "1" -- "0..*" Decision : принимает
+Venue "1" -- "0..*" Score : имеет
+Source "1" -- "0..*" Score : предоставляет
+note bottom of Review
+  Для пары автор и заведение
+  максимум один PENDING или PUBLISHED.
+end note
+note bottom of Score
+  Для пары заведение и источник
+  хранится одна актуальная оценка.
+end note
+@enduml

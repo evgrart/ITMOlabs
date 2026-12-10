@@ -1,0 +1,55 @@
+{
+  "pdf_pages": 40,
+  "requirements": 204,
+  "use_case_step_rows": 199,
+  "nonfunctional_requirements": 31,
+  "use_cases": [
+    "UC-01",
+    "UC-02",
+    "UC-03",
+    "UC-04",
+    "UC-05",
+    "UC-06",
+    "UC-07",
+    "UC-08",
+    "UC-09",
+    "UC-10",
+    "UC-11",
+    "UC-12",
+    "UC-13",
+    "UC-14",
+    "UC-15",
+    "UC-16"
+  ],
+  "main_business_requirements": [
+    "BR-01",
+    "BR-02",
+    "BR-03"
+  ],
+  "bpmn_models": {
+    "02_review_process.bpmn": {
+      "nodes": 14,
+      "starts": 1,
+      "ends": 1
+    },
+    "02_search_process.bpmn": {
+      "nodes": 17,
+      "starts": 1,
+      "ends": 1
+    }
+  },
+  "presentation_slides": 10,
+  "checks": [
+    "Two TO-BE BPMN models: one start/end each, separate XOR splits/merges, reachable nodes in the correct horizontal lanes; rejection preserves rating",
+    "UML shows routing and geocoding, rating import, and all five human roles linked to login and logout",
+    "All 199 main, alternative and exception rows are traced to the 204 functional requirements",
+    "NFR: 19 common, 5 web and 7 desktop entries with verification methods",
+    "Architecture: C1/C2/C3 and UML class/sequence sources and renders present, seven classes, UC-04 branches with commit and rollback",
+    "Word: 16 template tables, exact FR/NFR row matches with sources, verification conditions and updated UML/BPMN images",
+    "Archive: original user BPMN and all editable architecture sources match the files on disk",
+    "All local Markdown links and figure references resolve",
+    "Word and PDF: section and subsection numbers agree with the PDF bookmarks; PDF table of contents links resolve",
+    "Defense presentation: ten slides in both formats, both BPMN processes and speaker notes totaling 6:55",
+    "Final ZIP includes the current Word/PDF report, PPTX/PDF presentation and editable diagrams archive"
+  ]
+}

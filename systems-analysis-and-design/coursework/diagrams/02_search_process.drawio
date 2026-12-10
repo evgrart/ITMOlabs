@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="02_search_process" name="BPMN 2.0 · Поиск и выбор заведения · TO-BE">
+    <mxGraphModel page="1" pageWidth="2400" pageHeight="1040" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="BPMN 2.0 · Поиск и выбор заведения · TO-BE" style="text;html=0;fontSize=25;fontStyle=1;align=left;">
+          <mxGeometry x="50" y="22" width="2300" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="Pool" parent="1" vertex="1" value="Выбор заведения через агрегатор" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=0;fontStyle=1;noLabel=1;">
+          <mxGeometry x="50" y="120" width="2300" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="VisitorLane" parent="Pool" vertex="1" value="Посетитель" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#f3f7fc;strokeColor=#23364d;swimlane;horizontal=1;startSize=31;align=left;spacingLeft=14;fontStyle=1;swimlaneFillColor=#f3f7fc;">
+          <mxGeometry x="42" y="0" width="2258" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="SystemLane" parent="Pool" vertex="1" value="Агрегатор" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#eff7f3;strokeColor=#23364d;swimlane;horizontal=1;startSize=31;align=left;spacingLeft=14;fontStyle=1;swimlaneFillColor=#eff7f3;">
+          <mxGeometry x="42" y="280" width="2258" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="Maps" parent="1" vertex="1" value="Картографический сервис · закрытый пул" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#fff6df;strokeColor=#23364d;rounded=0;fontStyle=1;">
+          <mxGeometry x="50" y="820" width="2300" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="Start" parent="VisitorLane" vertex="1" value="Начало выбора" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;ellipse;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="78" y="87" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="Point" parent="VisitorLane" vertex="1" value="Задать исходную&#10;точку поиска" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="158" y="70" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="MergeSearch" parent="VisitorLane" vertex="1" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rhombus;verticalLabelPosition=top;verticalAlign=bottom;">
+          <mxGeometry x="388" y="80" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="MergeSearch_x" parent="MergeSearch" vertex="1" value="×" style="text;fontSize=25;align=center;verticalAlign=middle;">
+          <mxGeometry x="10" y="8" width="30" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="Criteria" parent="VisitorLane" vertex="1" value="Задать радиус&#10;и условие рейтинга" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="508" y="70" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Adjust" parent="VisitorLane" vertex="1" value="Изменить условия&#10;поиска" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="718" y="180" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Choose" parent="VisitorLane" vertex="1" value="Выбрать заведение&#10;из списка" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="1098" y="70" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="RouteNeeded" parent="VisitorLane" vertex="1" value="Нужен&#10;маршрут?" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rhombus;verticalLabelPosition=top;verticalAlign=bottom;labelPosition=right;align=left;verticalLabelPosition=middle;verticalAlign=middle;">
+          <mxGeometry x="1438" y="80" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="RouteNeeded_x" parent="RouteNeeded" vertex="1" value="×" style="text;fontSize=25;align=center;verticalAlign=middle;">
+          <mxGeometry x="10" y="8" width="30" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="ReadRoute" parent="VisitorLane" vertex="1" value="Получить маршрут&#10;к выбранной точке" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="1828" y="70" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="MergeEnd" parent="VisitorLane" vertex="1" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rhombus;verticalLabelPosition=top;verticalAlign=bottom;">
+          <mxGeometry x="2038" y="80" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="MergeEnd_x" parent="MergeEnd" vertex="1" value="×" style="text;fontSize=25;align=center;verticalAlign=middle;">
+          <mxGeometry x="10" y="8" width="30" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="End" parent="VisitorLane" vertex="1" value="Заведение выбрано" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;ellipse;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=#ffffff;strokeWidth=4;">
+          <mxGeometry x="2158" y="87" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="Locate" parent="SystemLane" vertex="1" value="Определить координаты&#10;исходной точки" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="158" y="60" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Find" parent="SystemLane" vertex="1" value="Найти действующие&#10;точки по условиям" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="508" y="60" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Matches" parent="SystemLane" vertex="1" value="Есть подходящие&#10;точки?" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rhombus;verticalLabelPosition=top;verticalAlign=bottom;verticalLabelPosition=bottom;verticalAlign=top;">
+          <mxGeometry x="718" y="72" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Matches_x" parent="Matches" vertex="1" value="×" style="text;fontSize=25;align=center;verticalAlign=middle;">
+          <mxGeometry x="10" y="8" width="30" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="List" parent="SystemLane" vertex="1" value="Предоставить список&#10;с расстояниями&#10;и оценками" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="888" y="60" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Card" parent="SystemLane" vertex="1" value="Предоставить карточку&#10;выбранного заведения" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="1098" y="60" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="CardReady" parent="SystemLane" vertex="1" value="Карточка&#10;предоставлена" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;shape=doubleEllipse;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="1328" y="79" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="Route" parent="SystemLane" vertex="1" value="Запросить маршрут&#10;от исходной точки&#10;к заведению" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="1588" y="60" width="180" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="F1" parent="1" edge="1" source="Start" target="Point" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.472973;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F2" parent="1" edge="1" source="Point" target="Locate" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F3" parent="1" edge="1" source="Locate" target="MergeSearch" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="497" />
+              <mxPoint x="450" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F4" parent="1" edge="1" source="MergeSearch" target="Criteria" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.472973;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F5" parent="1" edge="1" source="Criteria" target="Find" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F6" parent="1" edge="1" source="Find" target="Matches" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F7" parent="1" edge="1" source="Matches" target="List" value="Да" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F8" parent="1" edge="1" source="Matches" target="Adjust" value="Нет" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=0.500000;exitY=0.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=1.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="835" y="420" />
+              <mxPoint x="895" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F9" parent="1" edge="1" source="Adjust" target="MergeSearch" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=0.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.500000;entryY=1.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="505" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F10" parent="1" edge="1" source="List" target="Choose" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=0.500000;exitY=0.000000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.472973;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1065" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F11" parent="1" edge="1" source="Choose" target="Card" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F12" parent="1" edge="1" source="Card" target="CardReady" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F13" parent="1" edge="1" source="CardReady" target="RouteNeeded" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="497" />
+              <mxPoint x="1490" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F14" parent="1" edge="1" source="RouteNeeded" target="Route" value="Да" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1555" y="360" />
+              <mxPoint x="1770" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F15" parent="1" edge="1" source="RouteNeeded" target="MergeEnd" value="Нет" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=0.500000;exitY=0.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1555" y="164" />
+              <mxPoint x="2155" y="164" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F16" parent="1" edge="1" source="Route" target="ReadRoute" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.500000;entryY=1.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1890" y="497" />
+              <mxPoint x="1890" y="290" />
+              <mxPoint x="2005" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F17" parent="1" edge="1" source="ReadRoute" target="MergeEnd" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.472973;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F18" parent="1" edge="1" source="MergeEnd" target="End" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="M1" parent="1" edge="1" source="Locate" target="Maps" value="Адрес" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;dashed=1;startArrow=oval;startFill=0;endArrow=open;endFill=0;exitX=0.294118;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.117391;entryY=0.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="780" />
+              <mxPoint x="320" y="780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M2" parent="1" edge="1" source="Maps" target="Locate" value="Координаты" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;dashed=1;startArrow=oval;startFill=0;endArrow=open;endFill=0;exitX=0.152174;exitY=0.000000;exitDx=0;exitDy=0;entryX=0.823529;entryY=1.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="760" />
+              <mxPoint x="390" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M3" parent="1" edge="1" source="Route" target="Maps" value="Две точки" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;dashed=1;startArrow=oval;startFill=0;endArrow=open;endFill=0;exitX=0.222222;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.726087;entryY=0.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1720" y="780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M4" parent="1" edge="1" source="Maps" target="Route" value="Маршрут" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;dashed=1;startArrow=oval;startFill=0;endArrow=open;endFill=0;exitX=0.773913;exitY=0.000000;exitDx=0;exitDy=0;entryX=0.777778;entryY=1.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1830" y="760" />
+              <mxPoint x="1820" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note_0" parent="1" vertex="1" value="Один экземпляр процесса — один выбор заведения. XOR-развилки имеют отдельные XOR-слияния. При пустом результате повторяется поиск." style="text;whiteSpace=wrap;html=0;align=left;fontSize=17;">
+          <mxGeometry x="50" y="940" width="2305" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

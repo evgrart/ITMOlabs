@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="02_review_process" name="BPMN 2.0 · Публикация отзыва с модерацией · TO-BE">
+    <mxGraphModel page="1" pageWidth="2400" pageHeight="1020" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="BPMN 2.0 · Публикация отзыва с модерацией · TO-BE" style="text;html=0;fontSize=25;fontStyle=1;align=left;">
+          <mxGeometry x="50" y="22" width="2300" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="Pool" parent="1" vertex="1" value="Публикация и рассмотрение отзыва" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=0;fontStyle=1;noLabel=1;">
+          <mxGeometry x="50" y="120" width="2300" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="AuthorLane" parent="Pool" vertex="1" value="Автор отзыва" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#f3f7fc;strokeColor=#23364d;swimlane;horizontal=1;startSize=31;align=left;spacingLeft=14;fontStyle=1;swimlaneFillColor=#f3f7fc;">
+          <mxGeometry x="42" y="0" width="2258" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="SystemLane" parent="Pool" vertex="1" value="Агрегатор" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#eff7f3;strokeColor=#23364d;swimlane;horizontal=1;startSize=31;align=left;spacingLeft=14;fontStyle=1;swimlaneFillColor=#eff7f3;">
+          <mxGeometry x="42" y="200" width="2258" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="ModeratorLane" parent="Pool" vertex="1" value="Модератор" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#fff6df;strokeColor=#23364d;swimlane;horizontal=1;startSize=31;align=left;spacingLeft=14;fontStyle=1;swimlaneFillColor=#fff6df;">
+          <mxGeometry x="42" y="480" width="2258" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="Start" parent="AuthorLane" vertex="1" value="Нужно оценить&#10;заведение" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;ellipse;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="78" y="87" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="Submit" parent="AuthorLane" vertex="1" value="Передать оценку&#10;и текст отзыва" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="158" y="70" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Result" parent="AuthorLane" vertex="1" value="Получить результат&#10;рассмотрения" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="1908" y="70" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="End" parent="AuthorLane" vertex="1" value="Отзыв рассмотрен" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;ellipse;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=#ffffff;strokeWidth=4;">
+          <mxGeometry x="2158" y="87" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="Accept" parent="SystemLane" vertex="1" value="Принять отзыв&#10;на рассмотрение" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="378" y="45" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Waiting" parent="SystemLane" vertex="1" value="Отзыв передан&#10;на модерацию" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;shape=doubleEllipse;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=#ffffff;">
+          <mxGeometry x="598" y="64" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="Publish" parent="SystemLane" vertex="1" value="Зафиксировать&#10;публикацию отзыва" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="1098" y="45" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Rating" parent="SystemLane" vertex="1" value="Обновить собственный&#10;рейтинг заведения" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="1298" y="45" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Reject" parent="SystemLane" vertex="1" value="Сохранить статус&#10;и причину" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="1298" y="185" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Merge" parent="SystemLane" vertex="1" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rhombus;verticalLabelPosition=top;verticalAlign=bottom;">
+          <mxGeometry x="1548" y="57" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Merge_x" parent="Merge" vertex="1" value="×" style="text;fontSize=25;align=center;verticalAlign=middle;">
+          <mxGeometry x="10" y="8" width="30" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="Notify" parent="SystemLane" vertex="1" value="Предоставить автору&#10;состояние и причину&#10;при отклонении" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="1678" y="45" width="180" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Moderate" parent="ModeratorLane" vertex="1" value="Проверить отзыв&#10;по правилам публикации" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="718" y="40" width="170" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="Decision" parent="ModeratorLane" vertex="1" value="Отзыв соответствует&#10;правилам?" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rhombus;verticalLabelPosition=top;verticalAlign=bottom;verticalLabelPosition=bottom;verticalAlign=top;">
+          <mxGeometry x="978" y="52" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Decision_x" parent="Decision" vertex="1" value="×" style="text;fontSize=25;align=center;verticalAlign=middle;">
+          <mxGeometry x="10" y="8" width="30" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="Reason" parent="ModeratorLane" vertex="1" value="Отклонить отзыв&#10;и указать причину" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;rounded=1;arcSize=15;">
+          <mxGeometry x="1098" y="130" width="170" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="F1" parent="1" edge="1" source="Start" target="Submit" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.472973;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F2" parent="1" edge="1" source="Submit" target="Accept" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.472973;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="555" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F3" parent="1" edge="1" source="Accept" target="Waiting" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F4" parent="1" edge="1" source="Waiting" target="Moderate" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="402" />
+              <mxPoint x="760" y="677" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F5" parent="1" edge="1" source="Moderate" target="Decision" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F6" parent="1" edge="1" source="Decision" target="Publish" value="Да" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=0.500000;exitY=0.000000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1095" y="402" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F7" parent="1" edge="1" source="Decision" target="Reason" value="Нет" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="677" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F8" parent="1" edge="1" source="Publish" target="Rating" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F9" parent="1" edge="1" source="Rating" target="Merge" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F10" parent="1" edge="1" source="Reason" target="Reject" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.500000;entryY=1.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1475" y="762" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F11" parent="1" edge="1" source="Reject" target="Merge" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.500000;entryY=1.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1665" y="542" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F12" parent="1" edge="1" source="Merge" target="Notify" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F13" parent="1" edge="1" source="Notify" target="Result" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.500000;entryY=1.000000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2085" y="402" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F14" parent="1" edge="1" source="Result" target="End" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=block;endFill=1;exitX=1.000000;exitY=0.472973;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_0" parent="1" vertex="1" value="Бизнес-развилка: допустимый отзыв публикуется и влияет на рейтинг; отклонённый сохраняется с причиной и не влияет на рейтинг." style="text;whiteSpace=wrap;html=0;align=left;fontSize=17;">
+          <mxGeometry x="50" y="890" width="2305" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="note_1" parent="1" vertex="1" value="Взаимоисключающие ветви объединены перед предоставлением результата автору. На диаграмме одно начало и одно общее завершение." style="text;whiteSpace=wrap;html=0;align=left;fontSize=17;">
+          <mxGeometry x="50" y="925" width="2305" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

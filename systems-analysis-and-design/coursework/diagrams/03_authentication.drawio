@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="03_authentication" name="UML · Вход и выход для пользовательских ролей">
+    <mxGraphModel page="1" pageWidth="1600" pageHeight="880" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="UML · Вход и выход для пользовательских ролей" style="text;html=0;fontSize=25;fontStyle=1;align=left;">
+          <mxGeometry x="50" y="22" width="1500" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="System" parent="1" vertex="1" value="Агрегатор оценок шавермы" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#f7faff;strokeColor=#23364d;rounded=0;verticalAlign=top;fontStyle=1;align=left;spacingTop=10;spacingLeft=10;">
+          <mxGeometry x="620" y="150" width="600" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="UC15" parent="System" vertex="1" value="UC-15&#10;Войти в систему" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;ellipse;">
+          <mxGeometry x="150" y="95" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="UC16" parent="System" vertex="1" value="UC-16&#10;Выйти из системы" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;ellipse;">
+          <mxGeometry x="150" y="295" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor" parent="1" vertex="1" value="Посетитель" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;">
+          <mxGeometry x="160" y="145" width="60" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Author" parent="1" vertex="1" value="Автор отзывов" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;">
+          <mxGeometry x="160" y="320" width="60" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Moderator" parent="1" vertex="1" value="Модератор" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;">
+          <mxGeometry x="160" y="495" width="60" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Editor" parent="1" vertex="1" value="Редактор каталога" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;">
+          <mxGeometry x="1370" y="205" width="60" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin" parent="1" vertex="1" value="Администратор" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fillColor=#ffffff;strokeColor=#23364d;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;">
+          <mxGeometry x="1370" y="455" width="60" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="A0_UC15" parent="1" edge="1" source="Visitor" target="UC15" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=none;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A0_UC16" parent="1" edge="1" source="Visitor" target="UC16" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=none;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A1_UC15" parent="1" edge="1" source="Author" target="UC15" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=none;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A1_UC16" parent="1" edge="1" source="Author" target="UC16" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=none;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A2_UC15" parent="1" edge="1" source="Moderator" target="UC15" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=none;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A2_UC16" parent="1" edge="1" source="Moderator" target="UC16" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=none;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A3_UC15" parent="1" edge="1" source="Editor" target="UC15" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=none;exitX=0.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=1.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A3_UC16" parent="1" edge="1" source="Editor" target="UC16" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=none;exitX=0.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=1.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A4_UC15" parent="1" edge="1" source="Admin" target="UC15" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=none;exitX=0.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=1.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A4_UC16" parent="1" edge="1" source="Admin" target="UC16" value="" style="edgeStyle=none;rounded=0;html=0;fontSize=15;labelBackgroundColor=#ffffff;strokeColor=#23364d;endArrow=none;exitX=0.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=1.000000;entryY=0.500000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_0" parent="1" vertex="1" value="Вход открывает сеанс с назначенными полномочиями. Выход завершает текущий сеанс пользователя." style="text;whiteSpace=wrap;html=0;align=left;fontSize=17;">
+          <mxGeometry x="50" y="735" width="1505" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="note_1" parent="1" vertex="1" value="Авторизация проверяется для защищённых операций. UC-15 и UC-16 доступны всем пяти пользовательским ролям." style="text;whiteSpace=wrap;html=0;align=left;fontSize=17;">
+          <mxGeometry x="50" y="775" width="1505" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

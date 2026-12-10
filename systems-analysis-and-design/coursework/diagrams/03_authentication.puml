@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+skinparam defaultFontName Arial
+actor "Посетитель" as Visitor
+actor "Автор отзывов" as Author
+actor "Модератор" as Moderator
+actor "Редактор каталога" as Editor
+actor "Администратор" as Admin
+rectangle "Агрегатор оценок шавермы" {
+usecase "UC-15\nВойти в систему" as UC15
+usecase "UC-16\nВыйти из системы" as UC16
+}
+Visitor -- UC15
+Visitor -- UC16
+Author -- UC15
+Author -- UC16
+Moderator -- UC15
+Moderator -- UC16
+Editor -- UC15
+Editor -- UC16
+Admin -- UC15
+Admin -- UC16
+@enduml

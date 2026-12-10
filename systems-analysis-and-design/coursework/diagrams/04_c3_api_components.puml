@@ -1,0 +1,42 @@
+@startuml
+!include <C4/C4_Component>
+!pragma layout smetana
+LAYOUT_TOP_DOWN()
+title C3 · Компоненты серверного API
+Container(web, "Веб-клиент", "React / TypeScript", "Пользовательские и служебные операции")
+Container(desktop, "Настольный клиент", ".NET / WPF", "Пользовательские и служебные операции")
+ContainerDb(db, "Хранилище", "PostgreSQL / PostGIS", "Общие данные и журнал решений")
+System_Ext(maps, "Карты", "Координаты и маршруты")
+System_Ext(sources, "Площадки оценок", "Внешние рейтинги")
+Container_Boundary(api, "Серверное API") {
+  Component(entry, "Обработчики API", "ASP.NET Core", "Принимают запросы и возвращают результаты")
+  Component(access, "Сеансы и роли", "C#", "Проверяет личность и текущие полномочия")
+  Component(catalog, "Каталог и поиск", "C#", "Карточки, фильтры, расстояния и обновления")
+  Component(reviews, "Приём отзывов", "C#", "Проверяет подачу и выдаёт состояние автору")
+  Component(moderation, "Модерация", "C#", "Выдаёт очередь и применяет решение по отзыву")
+  Component(rating, "Расчёт рейтинга", "C#", "Считает среднее опубликованных оценок")
+  Component(mapAdapter, "Адаптер карт", "C#", "Геокодирование и маршрутизация с тайм-аутом")
+  Component(importer, "Импорт оценок", "C#", "Проверяет источник и сопоставляет точки")
+  Component(repo, "Репозитории и транзакции", "Npgsql", "Управляют чтением, блокировками и фиксацией")
+}
+Rel(web, entry, "Отправляет запросы", "HTTPS / JSON")
+Rel(desktop, entry, "Отправляет запросы", "HTTPS / JSON")
+Rel(entry, access, "Вход и управление ролями")
+Rel(entry, catalog, "Поиск и редактирование")
+Rel(entry, reviews, "Подача и статус")
+Rel(entry, moderation, "Очередь и решения")
+Rel(entry, importer, "Загрузка или обновление")
+Rel(catalog, mapAdapter, "Адрес и маршрут")
+Rel(catalog, repo, "Читает и обновляет каталог")
+Rel(access, repo, "Читает и отзывает сеансы")
+Rel(reviews, access, "Проверяет автора")
+Rel(reviews, repo, "Сохраняет одну заявку")
+Rel(moderation, access, "Проверяет роль")
+Rel(moderation, repo, "Меняет состояние и пишет решение")
+Rel(moderation, rating, "Рассчитывает рейтинг при одобрении")
+Rel(importer, repo, "Сохраняет внешние оценки")
+Rel(repo, db, "Исполняет запросы и транзакции", "SQL / TLS")
+Rel(mapAdapter, maps, "Запрашивает координаты и маршрут", "HTTPS")
+Rel(importer, sources, "Запрашивает оценки при интеграции", "HTTPS")
+SHOW_LEGEND()
+@enduml

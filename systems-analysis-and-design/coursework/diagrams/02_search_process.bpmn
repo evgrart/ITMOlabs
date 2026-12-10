@@ -1,0 +1,348 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_02_search_process" targetNamespace="https://example.org/shawarma/requirements">
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Pool" name="Выбор заведения через агрегатор" processRef="Process" />
+    <bpmn:participant id="Maps" name="Картографический сервис · закрытый пул" />
+    <bpmn:messageFlow id="M1" name="Адрес" sourceRef="Locate" targetRef="Maps" />
+    <bpmn:messageFlow id="M2" name="Координаты" sourceRef="Maps" targetRef="Locate" />
+    <bpmn:messageFlow id="M3" name="Две точки" sourceRef="Route" targetRef="Maps" />
+    <bpmn:messageFlow id="M4" name="Маршрут" sourceRef="Maps" targetRef="Route" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process" isExecutable="false">
+    <bpmn:laneSet id="LaneSet">
+      <bpmn:lane id="VisitorLane" name="Посетитель">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Point</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MergeSearch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Criteria</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adjust</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Choose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>RouteNeeded</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ReadRoute</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MergeEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="SystemLane" name="Агрегатор">
+        <bpmn:flowNodeRef>Locate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Find</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Matches</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>List</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Card</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CardReady</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Route</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Начало выбора">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Point" name="Задать исходную точку поиска">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="MergeSearch" name="" gatewayDirection="Converging">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:incoming>F9</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Criteria" name="Задать радиус и условие рейтинга">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Adjust" name="Изменить условия поиска">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Choose" name="Выбрать заведение из списка">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="RouteNeeded" name="Нужен маршрут?" gatewayDirection="Diverging">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="ReadRoute" name="Получить маршрут к выбранной точке">
+      <bpmn:incoming>F16</bpmn:incoming>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="MergeEnd" name="" gatewayDirection="Converging">
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:incoming>F17</bpmn:incoming>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End" name="Заведение выбрано">
+      <bpmn:incoming>F18</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Locate" name="Определить координаты исходной точки">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Find" name="Найти действующие точки по условиям">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Matches" name="Есть подходящие точки?" gatewayDirection="Diverging">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="List" name="Предоставить список с расстояниями и оценками">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Card" name="Предоставить карточку выбранного заведения">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="CardReady" name="Карточка предоставлена">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:intermediateThrowEvent>
+    <bpmn:serviceTask id="Route" name="Запросить маршрут от исходной точки к заведению">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Point" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Point" targetRef="Locate" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Locate" targetRef="MergeSearch" />
+    <bpmn:sequenceFlow id="F4" sourceRef="MergeSearch" targetRef="Criteria" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Criteria" targetRef="Find" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Find" targetRef="Matches" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Matches" targetRef="List" name="Да">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F8" sourceRef="Matches" targetRef="Adjust" name="Нет">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F9" sourceRef="Adjust" targetRef="MergeSearch" />
+    <bpmn:sequenceFlow id="F10" sourceRef="List" targetRef="Choose" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Choose" targetRef="Card" />
+    <bpmn:sequenceFlow id="F12" sourceRef="Card" targetRef="CardReady" />
+    <bpmn:sequenceFlow id="F13" sourceRef="CardReady" targetRef="RouteNeeded" />
+    <bpmn:sequenceFlow id="F14" sourceRef="RouteNeeded" targetRef="Route" name="Да">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F15" sourceRef="RouteNeeded" targetRef="MergeEnd" name="Нет">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F16" sourceRef="Route" targetRef="ReadRoute" />
+    <bpmn:sequenceFlow id="F17" sourceRef="ReadRoute" targetRef="MergeEnd" />
+    <bpmn:sequenceFlow id="F18" sourceRef="MergeEnd" targetRef="End" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true">
+        <dc:Bounds x="50" y="120" width="2300" height="600" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="VisitorLane_di" bpmnElement="VisitorLane" isHorizontal="true">
+        <dc:Bounds x="92" y="120" width="2258" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SystemLane_di" bpmnElement="SystemLane" isHorizontal="true">
+        <dc:Bounds x="92" y="400" width="2258" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Maps_di" bpmnElement="Maps" isHorizontal="true">
+        <dc:Bounds x="50" y="820" width="2300" height="85" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="170" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="118.0" y="250" width="140" height="45" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Point_di" bpmnElement="Point">
+        <dc:Bounds x="250" y="190" width="170" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MergeSearch_di" bpmnElement="MergeSearch">
+        <dc:Bounds x="480" y="200" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Criteria_di" bpmnElement="Criteria">
+        <dc:Bounds x="600" y="190" width="170" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Adjust_di" bpmnElement="Adjust">
+        <dc:Bounds x="810" y="300" width="170" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Choose_di" bpmnElement="Choose">
+        <dc:Bounds x="1190" y="190" width="170" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RouteNeeded_di" bpmnElement="RouteNeeded">
+        <dc:Bounds x="1530" y="200" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1590" y="195" width="140" height="45" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ReadRoute_di" bpmnElement="ReadRoute">
+        <dc:Bounds x="1920" y="190" width="170" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MergeEnd_di" bpmnElement="MergeEnd">
+        <dc:Bounds x="2130" y="200" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="2250" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2198.0" y="250" width="140" height="45" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Locate_di" bpmnElement="Locate">
+        <dc:Bounds x="250" y="460" width="170" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Find_di" bpmnElement="Find">
+        <dc:Bounds x="600" y="460" width="170" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Matches_di" bpmnElement="Matches">
+        <dc:Bounds x="810" y="472" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="765.0" y="529" width="140" height="45" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="List_di" bpmnElement="List">
+        <dc:Bounds x="980" y="460" width="170" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Card_di" bpmnElement="Card">
+        <dc:Bounds x="1190" y="460" width="170" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CardReady_di" bpmnElement="CardReady">
+        <dc:Bounds x="1420" y="479" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1368.0" y="522" width="140" height="45" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Route_di" bpmnElement="Route">
+        <dc:Bounds x="1680" y="460" width="180" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="206" y="225" />
+        <di:waypoint x="250" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="335" y="264" />
+        <di:waypoint x="335" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="420" y="497" />
+        <di:waypoint x="450" y="497" />
+        <di:waypoint x="450" y="225" />
+        <di:waypoint x="480" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="530" y="225" />
+        <di:waypoint x="600" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="685" y="264" />
+        <di:waypoint x="685" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="770" y="497" />
+        <di:waypoint x="810" y="497" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="860" y="497" />
+        <di:waypoint x="980" y="497" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="875" y="465" width="90" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="835" y="472" />
+        <di:waypoint x="835" y="420" />
+        <di:waypoint x="895" y="420" />
+        <di:waypoint x="895" y="360" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="845" y="390" width="90" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="810" y="330" />
+        <di:waypoint x="505" y="330" />
+        <di:waypoint x="505" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1065" y="460" />
+        <di:waypoint x="1065" y="225" />
+        <di:waypoint x="1190" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1275" y="264" />
+        <di:waypoint x="1275" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="1360" y="497" />
+        <di:waypoint x="1420" y="497" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="1456" y="497" />
+        <di:waypoint x="1490" y="497" />
+        <di:waypoint x="1490" y="225" />
+        <di:waypoint x="1530" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="1555" y="250" />
+        <di:waypoint x="1555" y="360" />
+        <di:waypoint x="1770" y="360" />
+        <di:waypoint x="1770" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1605" y="330" width="90" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="1555" y="200" />
+        <di:waypoint x="1555" y="164" />
+        <di:waypoint x="2155" y="164" />
+        <di:waypoint x="2155" y="200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1835" y="162" width="90" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16">
+        <di:waypoint x="1860" y="497" />
+        <di:waypoint x="1890" y="497" />
+        <di:waypoint x="1890" y="290" />
+        <di:waypoint x="2005" y="290" />
+        <di:waypoint x="2005" y="264" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F17_di" bpmnElement="F17">
+        <di:waypoint x="2090" y="225" />
+        <di:waypoint x="2130" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F18_di" bpmnElement="F18">
+        <di:waypoint x="2180" y="225" />
+        <di:waypoint x="2250" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M1_di" bpmnElement="M1">
+        <di:waypoint x="300" y="534" />
+        <di:waypoint x="300" y="780" />
+        <di:waypoint x="320" y="780" />
+        <di:waypoint x="320" y="820" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="205" y="750" width="90" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M2_di" bpmnElement="M2">
+        <di:waypoint x="400" y="820" />
+        <di:waypoint x="400" y="760" />
+        <di:waypoint x="390" y="760" />
+        <di:waypoint x="390" y="534" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="420" y="730" width="90" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M3_di" bpmnElement="M3">
+        <di:waypoint x="1720" y="534" />
+        <di:waypoint x="1720" y="780" />
+        <di:waypoint x="1720" y="820" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1605" y="750" width="90" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M4_di" bpmnElement="M4">
+        <di:waypoint x="1830" y="820" />
+        <di:waypoint x="1830" y="760" />
+        <di:waypoint x="1820" y="760" />
+        <di:waypoint x="1820" y="534" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1855" y="730" width="90" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

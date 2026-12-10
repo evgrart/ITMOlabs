@@ -1,0 +1,65 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam maxMessageSize 58
+skinparam ParticipantPadding 11
+skinparam SequenceMessageAlign center
+hide footbox
+title UML · UC-04 Рассмотрение отзыва
+actor "Модератор" as User
+boundary "Веб или\nнастольный клиент" as Client
+boundary "Обработчики\nAPI" as Api
+control "Сеансы\nи роли" as Auth
+control "Модерация" as Mod
+control "Расчёт\nрейтинга" as Rating
+database "Репозитории /\nPostgreSQL" as Data
+loop При каждом рассмотрении отзыва
+  User -> Client : Запрашивает очередь или сведения отзыва
+  Client -> Api : Получить данные
+  Api -> Mod : listPending(session) / getReview(session, reviewId)
+  Mod -> Auth : requireModerator(session)
+  Auth --> Mod : доступ разрешён или запрещён
+  opt Есть действующая роль модератора
+    Mod -> Data : findPendingByTimeAndId() / findReview(reviewId)
+    Data --> Mod : очередь по времени и ID / сведения отзыва
+  end
+  Mod --> Api : данные или причина отказа
+  Api --> Client : результат чтения
+  opt Отзыв открыт, модератор передал решение
+  User -> Client : Одобряет или отклоняет с причиной
+  Client -> Api : Передать решение
+  Api -> Mod : decide(session, reviewId, decision, reason)
+  Mod -> Data : begin()\nзаблокировать учётную запись, заведение и отзыв
+  Mod -> Auth : requireModerator(session, transaction)
+  Auth --> Mod : актуальные полномочия в транзакции
+  alt Проверки не пройдены
+    note right of Mod
+      Примеры: потеря полномочий, решение уже принято,
+      пустая причина или попытка одобрить отзыв закрытой точки.
+    end note
+    Mod -> Data : rollback()
+    Mod --> Api : отказ с актуальным результатом при конфликте
+  else Отзыв ожидает решения, запрос допустим
+    alt Одобрен
+      Mod -> Data : записать PUBLISHED и решение,\nпрочитать оценки точки в той же транзакции
+      Data --> Mod : опубликованные оценки, включая текущую
+      Mod -> Rating : calculate(scores)
+      Rating --> Mod : среднее с округлением
+      Mod -> Data : записать рейтинг
+    else Отклонён с причиной
+      Mod -> Data : установить REJECTED и сохранить причину
+    end
+    alt Сбой записи или пересчёта до фиксации
+      Mod -> Data : rollback()
+      Mod --> Api : техническая ошибка
+    else Все изменения согласованы
+      Mod -> Data : commit()
+      Data --> Mod : изменения зафиксированы
+      Mod --> Api : ID отзыва и итог решения
+    end
+  end
+  Api --> Client : результат рассмотрения
+  Client --> User : подтверждение или отказ
+  end
+end
+@enduml

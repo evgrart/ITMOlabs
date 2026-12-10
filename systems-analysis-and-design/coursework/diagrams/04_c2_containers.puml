@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Container>
+!pragma layout smetana
+LAYOUT_TOP_DOWN()
+title C2 · Контейнеры агрегатора
+Person(users, "Пользователь", "Посетитель или автор отзыва")
+Person(staff, "Сотрудник", "Модератор, редактор или администратор")
+System_Ext(maps, "Картографический сервис", "Координаты и маршрут")
+System_Ext(sources, "Внешние площадки оценок", "Поставляют оценки при интеграции")
+System_Boundary(app, "Агрегатор оценок шавермы") {
+  Container(web, "Веб-клиент", "React / TypeScript", "Поиск, отзывы и служебные операции в браузере")
+  Container(desktop, "Настольный клиент", ".NET / WPF", "Те же операции в приложении Windows")
+  Container(api, "Серверное API", "ASP.NET Core", "Права, каталог, интеграции, отзывы и модерация")
+  ContainerDb(db, "Хранилище", "PostgreSQL / PostGIS", "Каталог, оценки, учётные записи, сеансы, решения и журнал")
+}
+Rel(users, web, "Пользуется", "HTTPS")
+Rel(users, desktop, "Пользуется")
+Rel(staff, web, "Выполняет служебные операции", "HTTPS")
+Rel(staff, desktop, "Выполняет служебные операции")
+Rel(web, api, "Вход, поиск, отзывы, служебные команды", "HTTPS / JSON")
+Rel(desktop, api, "Вход, поиск, отзывы, служебные команды", "HTTPS / JSON")
+Rel(api, db, "Читает данные и фиксирует изменения", "SQL / TLS")
+Rel(api, maps, "Получает координаты и маршруты", "HTTPS")
+Rel(api, sources, "Запрашивает оценки при интеграции", "HTTPS")
+SHOW_LEGEND()
+@enduml

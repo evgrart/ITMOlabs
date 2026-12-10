@@ -1,8 +1,3 @@
-# Wine: S. Aeberhard and M. Forina, UCI, CC BY 4.0.
-# https://archive.ics.uci.edu/dataset/109/wine
-# https://creativecommons.org/licenses/by/4.0/
-# WineDataset.csv: https://www.kaggle.com/datasets/davorbudimir/winedataset
-
 from pathlib import Path
 
 import matplotlib

@@ -1,0 +1,80 @@
+[
+  {
+    "room": "Гостиная",
+    "connected": true,
+    "reference_point": [
+      -0.12,
+      2.4
+    ],
+    "nearest_walkable": [
+      -0.09999999999999876,
+      2.3500000000000014
+    ],
+    "offset": 0.0538516480713441
+  },
+  {
+    "room": "Спальня",
+    "connected": true,
+    "reference_point": [
+      -3,
+      -1.8
+    ],
+    "nearest_walkable": [
+      -3.039999999999999,
+      -1.8499999999999996
+    ],
+    "offset": 0.06403124237432764
+  },
+  {
+    "room": "Балкон",
+    "connected": true,
+    "reference_point": [
+      -5.5,
+      3
+    ],
+    "nearest_walkable": [
+      -5.56,
+      3.0500000000000007
+    ],
+    "offset": 0.07810249675906669
+  },
+  {
+    "room": "Душевая",
+    "connected": true,
+    "reference_point": [
+      1.2,
+      -4.6
+    ],
+    "nearest_walkable": [
+      1.160000000000002,
+      -4.65
+    ],
+    "offset": 0.06403124237432782
+  },
+  {
+    "room": "Санузел",
+    "connected": true,
+    "reference_point": [
+      5.2,
+      -4.6
+    ],
+    "nearest_walkable": [
+      5.220000000000001,
+      -4.65
+    ],
+    "offset": 0.05385164807134587
+  },
+  {
+    "room": "Выход",
+    "connected": true,
+    "reference_point": [
+      1.65,
+      5.45
+    ],
+    "nearest_walkable": [
+      1.5800000000000018,
+      5.4300000000000015
+    ],
+    "offset": 0.07280109889280297
+  }
+]

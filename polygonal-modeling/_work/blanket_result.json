@@ -1,0 +1,20 @@
+{
+  "frame": 80,
+  "blanket_baked": true,
+  "blanket_cache_name": "Pled",
+  "blanket_vertices": 2464,
+  "bounds": [
+    [
+      -3.822535753250122,
+      -5.058616638183594,
+      0.20875489711761475
+    ],
+    [
+      -1.637024164199829,
+      -2.9802324771881104,
+      0.629812479019165
+    ]
+  ],
+  "existing_tablecloth_unchanged": true,
+  "tablecloth_shape_digest": "478d1e861e92598a6d39b7ee0932ef36217076eb42c8d730ea53b911eef144b9"
+}
